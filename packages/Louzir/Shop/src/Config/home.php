@@ -62,7 +62,7 @@ return [
         'tiktok-url' => ['type' => 'link', 'fallback' => 'https://www.tiktok.com/@louzir.mode.intime'],
         'instagram-url' => ['type' => 'link', 'fallback' => 'https://www.instagram.com/louzir.modeintime'],
         'facebook-url' => ['type' => 'link', 'fallback' => 'https://www.facebook.com/profile.php?id=61569721747533&locale=fr_FR'],
-        'linktree-url' => ['type' => 'link', 'fallback' => 'https://linktr.ee/louzirmodeintime'],
+        'linktree-url' => ['type' => 'link', 'fallback' => 'https://linktree-louzir.pages.dev/louzir'],
     ],
     'hero_slide_2' => [
         'hero-2-enabled' => ['type' => 'boolean', 'fallback' => '1'],

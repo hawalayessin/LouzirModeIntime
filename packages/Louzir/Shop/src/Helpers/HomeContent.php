@@ -38,6 +38,11 @@ class HomeContent
                 ? $records->firstWhere('locale_code', $locale)
                 : ($records->firstWhere('locale_code', null) ?? $records->first());
             $value = $record?->value;
+
+            if ($name === 'linktree-url' && $value === 'https://linktr.ee/louzirmodeintime') {
+                $value = null;
+            }
+
             $fallback = isset($field['translation'])
                 ? trans(str_contains($field['translation'], '::') ? $field['translation'] : 'shop::app.home.storefront.'.$field['translation'], [], $locale)
                 : $field['fallback'];
