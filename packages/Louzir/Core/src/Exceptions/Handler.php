@@ -7,6 +7,7 @@ use Illuminate\Foundation\Exceptions\Handler as BaseHandler;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class Handler extends BaseHandler
@@ -57,15 +58,18 @@ class Handler extends BaseHandler
         $this->renderable(function (HttpException $exception, Request $request) {
             $namespace = $request->is(config('app.admin_url').'/*') ? 'admin' : 'shop';
 
-            $errorCode = in_array($exception->getStatusCode(), [401, 403, 404, 503])
-                ? $exception->getStatusCode()
-                : 500;
+            $errorCode = $exception->getStatusCode();
+
+            // Let Laravel render other HTTP errors, preserving their status and protocol headers.
+            if (! in_array($errorCode, [401, 403, 404, 503])) {
+                return null;
+            }
 
             if ($request->wantsJson()) {
                 return response()->json([
                     'error' => trans("{$namespace}::app.errors.{$errorCode}.title"),
                     'description' => trans("{$namespace}::app.errors.{$errorCode}.description"),
-                ], $errorCode);
+                ], $errorCode, $exception->getHeaders());
             }
 
             $viewPath = "{$namespace}::errors.{$errorCode}";
@@ -74,7 +78,7 @@ class Handler extends BaseHandler
                 $viewPath = "{$namespace}::errors.index";
             }
 
-            return response()->view($viewPath, compact('errorCode'), $errorCode);
+            return response()->view($viewPath, compact('errorCode'), $errorCode, $exception->getHeaders());
         });
     }
 
@@ -94,6 +98,10 @@ class Handler extends BaseHandler
     protected function handleServerException(): void
     {
         $this->renderable(function (Throwable $throwable, Request $request) {
+            if ($throwable instanceof HttpExceptionInterface) {
+                return null;
+            }
+
             $namespace = $request->is(config('app.admin_url').'/*') ? 'admin' : 'shop';
 
             $errorCode = 500;
@@ -101,7 +109,7 @@ class Handler extends BaseHandler
             if ($request->wantsJson()) {
                 return response()->json([
                     'error' => trans("{$namespace}::app.errors.{$errorCode}.title"),
-                    'description' => trans("{$namespace}::app.shop.errors.{$errorCode}.description"),
+                    'description' => trans("{$namespace}::app.errors.{$errorCode}.description"),
                 ], $errorCode);
             }
 

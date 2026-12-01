@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Webkul\Admin\Http\Controllers\Marketing\Communications\CampaignController;
 use Webkul\Admin\Http\Controllers\Marketing\Communications\EventController;
+use Webkul\Admin\Http\Controllers\Marketing\Communications\PushController;
 use Webkul\Admin\Http\Controllers\Marketing\Communications\SubscriptionController;
 use Webkul\Admin\Http\Controllers\Marketing\Communications\TemplateController;
 use Webkul\Admin\Http\Controllers\Marketing\Promotions\CartRuleController;
@@ -135,6 +136,23 @@ Route::prefix('marketing')->group(function () {
             Route::put('edit', 'update')->name('admin.marketing.communications.subscribers.update');
 
             Route::delete('edit/{id}', 'destroy')->name('admin.marketing.communications.subscribers.delete');
+        });
+
+        /**
+         * Push notifications routes.
+         */
+        Route::controller(PushController::class)->prefix('push')->group(function () {
+            Route::get('', 'index')->name('admin.marketing.communications.push.index');
+
+            Route::get('status', 'status')->name('admin.marketing.communications.push.status');
+
+            Route::post('send', 'store')->name('admin.marketing.communications.push.send');
+
+            Route::post('test', 'test')->middleware('throttle:10,1')->name('admin.marketing.communications.push.test');
+
+            Route::post('resume/{id}', 'resume')->whereNumber('id')->name('admin.marketing.communications.push.resume');
+
+            Route::delete('{id}', 'destroy')->whereNumber('id')->name('admin.marketing.communications.push.delete');
         });
     });
 

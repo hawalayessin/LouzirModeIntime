@@ -16,12 +16,10 @@ beforeEach(function () {
 });
 
 it('renders all slide controls and default image previews in the admin', function () {
-    $this->get($this->url)->assertOk()
-        ->assertSee('general[louzir_home][hero][hero-interval]', false)
-        ->assertSee('general[louzir_home][hero][image-1]', false)
-        ->assertSee('general[louzir_home][hero_slide_2][hero-2-image]', false)
-        ->assertSee('general[louzir_home][hero_slide_3][hero-3-mobile-x]', false)
-        ->assertSee('assets/home/hero-carousel/homewear.webp', false);
+    $state = $this->get(route('admin.configuration.home_hero.edit'))->assertOk()->viewData('state');
+    expect($state['settings'])->toHaveKeys(['hero-interval', 'hero-3-mobile-x'])
+        ->and($state['images'])->toHaveKeys(['image-1', 'hero-2-image', 'hero-3-image'])
+        ->and($state['images']['hero-2-image']['url'])->toContain('assets/home/hero-carousel/homewear.webp');
 });
 
 it('uploads replaces and removes each slide image through admin and publishes it across locales', function (string $group, string $field) {

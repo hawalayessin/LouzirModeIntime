@@ -235,6 +235,12 @@ return [
         'sort' => 3,
         'icon' => '',
     ], [
+        'key' => 'marketing.communications.push',
+        'name' => 'admin::louzir-app.menu',
+        'route' => 'admin.marketing.communications.push.index',
+        'sort' => 4,
+        'icon' => '',
+    ], [
         'key' => 'marketing.search_seo',
         'name' => 'admin::app.components.layouts.sidebar.search-seo',
         'route' => 'admin.marketing.search_seo.url_rewrites.index',

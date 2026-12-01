@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'gmail-password-invalid' => 'Le mot de passe enregistré ne correspond pas au format d’un mot de passe d’application Google (16 caractères, hors espaces). Générez-le pour le compte Gmail indiqué comme identifiant SMTP.',
     'messages' => 'Messages clients personnalisés',
     'messages-info' => 'Textes par langue. Variables : :customer (client), :order (commande), :store (boutique). Laisser vide utilise le texte traduit par défaut.',
     'order_received_message' => 'Message de commande reçue', 'order_confirmed_message' => 'Message après confirmation administrateur',

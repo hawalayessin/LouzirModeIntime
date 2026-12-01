@@ -62,8 +62,7 @@
         >
     @else
         <link
-            type="image/x-icon"
-            href="{{ bagisto_asset('images/favicon.ico') }}"
+            href="{{ core()->getCurrentChannel()->favicon_url }}"
             rel="shortcut icon"
             sizes="16x16"
         />

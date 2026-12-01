@@ -39,6 +39,8 @@ class SessionController extends Controller
      */
     public function store()
     {
+        session()->forget('two_factor_passed');
+
         $this->validate(request(), [
             'email' => 'required|email',
             'password' => 'required',

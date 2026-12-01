@@ -141,16 +141,14 @@ it('returns category products sorted by price descending', function () {
         ->count(3)
         ->create();
 
-    $expectedPricesInDescOrder = $products
-        ->map(fn ($product) => $product->getTypeInstance()->getMinimalPrice())
-        ->sortDesc()
-        ->map(fn ($price) => core()->formatPrice($price))
-        ->toArray();
+    $expectedIds = $products
+        ->sortByDesc(fn ($product) => $product->getTypeInstance()->getMinimalPrice())
+        ->pluck('id')->values()->all();
 
     // Act and Assert.
     getJson(route('shop.api.products.index', ['category_id' => $specifiedCategory->id, 'sort' => 'price-desc']))
         ->assertOk()
-        ->assertSeeTextInOrder($expectedPricesInDescOrder);
+        ->assertJsonPath('data', fn ($data) => array_column($data, 'id') === $expectedIds);
 });
 
 it('returns category products sorted by price ascending', function () {
@@ -163,14 +161,12 @@ it('returns category products sorted by price ascending', function () {
         ->count(3)
         ->create();
 
-    $expectedPricesInAscOrder = $products
-        ->map(fn ($product) => $product->getTypeInstance()->getMinimalPrice())
-        ->sort()
-        ->map(fn ($price) => core()->formatPrice($price))
-        ->toArray();
+    $expectedIds = $products
+        ->sortBy(fn ($product) => $product->getTypeInstance()->getMinimalPrice())
+        ->pluck('id')->values()->all();
 
     // Act and Assert.
     getJson(route('shop.api.products.index', ['category_id' => $specifiedCategory->id, 'sort' => 'price-asc']))
         ->assertOk()
-        ->assertSeeTextInOrder($expectedPricesInAscOrder);
+        ->assertJsonPath('data', fn ($data) => array_column($data, 'id') === $expectedIds);
 });

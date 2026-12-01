@@ -93,6 +93,8 @@
             </script>
         @endif
 
+        @include('shop::components.layouts.app-head')
+
         @include('shop::components.layouts.cookie.consent-script')
 
         @include('shop::components.layouts.meta-pixel')
@@ -153,6 +155,8 @@
         </div>
 
         {!! view_render_event('bagisto.shop.layout.body.after') !!}
+
+        @include('shop::components.layouts.app-install')
 
         @stack('scripts')
 

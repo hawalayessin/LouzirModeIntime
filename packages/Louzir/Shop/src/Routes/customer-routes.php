@@ -22,7 +22,7 @@ Route::prefix('customer')->group(function () {
     Route::controller(ForgotPasswordController::class)->prefix('forgot-password')->group(function () {
         Route::get('', 'create')->name('shop.customers.forgot_password.create');
 
-        Route::post('', 'store')->name('shop.customers.forgot_password.store');
+        Route::post('', 'store')->middleware('throttle:louzir-mail')->name('shop.customers.forgot_password.store');
     });
 
     /**
@@ -31,7 +31,7 @@ Route::prefix('customer')->group(function () {
     Route::controller(ResetPasswordController::class)->prefix('reset-password')->group(function () {
         Route::get('{token}', 'create')->name('shop.customers.reset_password.create');
 
-        Route::post('', 'store')->name('shop.customers.reset_password.store');
+        Route::post('', 'store')->middleware('throttle:louzir-mail')->name('shop.customers.reset_password.store');
     });
 
     /**
@@ -40,7 +40,7 @@ Route::prefix('customer')->group(function () {
     Route::controller(SessionController::class)->prefix('login')->group(function () {
         Route::get('', 'index')->name('shop.customer.session.index');
 
-        Route::post('', 'store')->name('shop.customer.session.create');
+        Route::post('', 'store')->middleware('throttle:louzir-login')->name('shop.customer.session.create');
     });
 
     /**
@@ -50,7 +50,7 @@ Route::prefix('customer')->group(function () {
         Route::prefix('register')->group(function () {
             Route::get('', 'index')->name('shop.customers.register.index');
 
-            Route::post('', 'store')->name('shop.customers.register.store');
+            Route::post('', 'store')->middleware('throttle:louzir-mail')->name('shop.customers.register.store');
         });
 
         /**
@@ -58,7 +58,7 @@ Route::prefix('customer')->group(function () {
          */
         Route::get('verify-account/{token}', 'verifyAccount')->name('shop.customers.verify');
 
-        Route::get('resend/verification/{email}', 'resendVerificationEmail')->name('shop.customers.resend.verification_email');
+        Route::get('resend/verification/{email}', 'resendVerificationEmail')->middleware('throttle:louzir-mail')->name('shop.customers.resend.verification_email');
     });
 
     /**

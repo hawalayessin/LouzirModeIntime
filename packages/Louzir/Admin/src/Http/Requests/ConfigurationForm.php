@@ -8,6 +8,7 @@ use Webkul\Core\Rules\PhoneNumber;
 use Webkul\Core\Rules\PostCode;
 use Webkul\Shop\Helpers\HomeContent;
 use Webkul\Shop\Helpers\MetaPixel;
+use Webkul\Shop\Helpers\Wardrobe;
 use Webkul\Shop\Services\RecommendationSettings;
 
 class ConfigurationForm extends FormRequest
@@ -56,34 +57,17 @@ class ConfigurationForm extends FormRequest
                 if ($field['type'] === 'image') {
                     $rules[$key] = $this->has($key.'.delete')
                         ? ['array:delete']
-                        : ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'];
+                        : HomeContent::rules($field);
 
                     continue;
                 }
 
-                $rules[$key] = ['nullable', 'string', 'max:2000'];
-
-                if ($field['type'] === 'email') {
-                    $rules[$key] = ['nullable', 'string', 'email', 'max:254'];
-                } elseif ($field['type'] === 'color') {
-                    $rules[$key] = ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
-                } elseif ($field['type'] === 'boolean') {
-                    $rules[$key] = ['required', 'boolean'];
-                } elseif ($field['type'] === 'number') {
-                    $rules[$key] = ['required', 'integer', 'min:'.$field['min'], 'max:'.$field['max']];
-                } elseif ($field['type'] === 'select') {
-                    $rules[$key] = ['required', 'in:'.implode(',', $field['options'])];
-                }
-
-                if (in_array($field['type'], ['link', 'map'])) {
-                    $rules[$key][] = function ($attribute, $value, $fail) use ($field) {
-                        if (! is_string($value) || ! HomeContent::validUrl($value, $field['type'] === 'map')) {
-                            $fail(trans('validation.url', ['attribute' => $attribute]));
-                        }
-                    };
-                }
+                $rules[$key] = HomeContent::rules($field);
             }
         }
+
+        // Outfits are a structured document: only the hero editor, which validates it, may write it.
+        $rules[Wardrobe::CODE] = ['missing'];
 
         foreach (['flatrate', 'express'] as $carrier) {
             $prefix = 'sales.carriers.'.$carrier.'.';

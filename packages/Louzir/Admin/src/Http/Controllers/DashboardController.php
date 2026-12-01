@@ -3,6 +3,7 @@
 namespace Webkul\Admin\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Webkul\Admin\Helpers\Dashboard;
 
@@ -49,7 +50,9 @@ class DashboardController extends Controller
      */
     public function stats()
     {
-        $stats = $this->dashboardHelper->{$this->typeFunctions[request()->query('type')]}();
+        $data = request()->validate(['type' => ['required', 'string', Rule::in(array_keys($this->typeFunctions))]]);
+
+        $stats = $this->dashboardHelper->{$this->typeFunctions[$data['type']]}();
 
         return response()->json([
             'statistics' => $stats,

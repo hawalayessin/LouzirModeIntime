@@ -2,6 +2,7 @@
 
 namespace Webkul\Admin\Http\Controllers\User;
 
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Webkul\Admin\Http\Controllers\Controller;
@@ -9,6 +10,23 @@ use Webkul\Admin\Mail\Admin\BackupCodesNotification;
 
 class TwoFactorController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function (Request $request, Closure $next) {
+            $admin = auth('admin')->user();
+
+            if (! $admin || ! $admin->status) {
+                return response()->json(['message' => trans('admin::app.errors.401.title')], 401);
+            }
+
+            if ($admin->two_factor_enabled && ! session('two_factor_passed')) {
+                return response()->json(['message' => trans('admin::app.errors.403.title')], 403);
+            }
+
+            return $next($request);
+        })->only(['setup', 'enable', 'disable']);
+    }
+
     /**
      * Show 2FA setup page with QR code and secret key.
      */
@@ -121,6 +139,10 @@ class TwoFactorController extends Controller
      */
     public function showVerifyForm()
     {
+        if (! auth('admin')->user()?->two_factor_secret) {
+            return redirect()->route('admin.session.create');
+        }
+
         return view('admin::account.verify');
     }
 
@@ -129,6 +151,10 @@ class TwoFactorController extends Controller
      */
     public function verifyTwoFactorCode(Request $request)
     {
+        if (! auth('admin')->user()?->two_factor_secret) {
+            return redirect()->route('admin.session.create');
+        }
+
         $request->validate(['code' => 'required|digits:6']);
 
         $admin = auth('admin')->user();

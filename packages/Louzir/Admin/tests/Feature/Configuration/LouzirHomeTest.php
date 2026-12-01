@@ -23,8 +23,11 @@ it('exposes the existing home content in the admin editor', function () {
 
     $this->get($this->url)
         ->assertOk()
-        ->assertSee('general[louzir_home][hero][hero-title-start]', false)
-        ->assertSee('general[louzir_home][hero][image-1]', false);
+        ->assertSee('general[louzir_home][collections][collections-title]', false)
+        ->assertSee('general[louzir_home][hero][contact-email]', false)
+        // The hero has its own screen, linked from this one.
+        ->assertSee(route('admin.configuration.home_hero.edit', ['channel' => $this->channel->code]), false)
+        ->assertDontSee('general[louzir_home][hero][image-1]', false);
 });
 
 it('saves admin text and links and renders them without changing the home layout', function () {

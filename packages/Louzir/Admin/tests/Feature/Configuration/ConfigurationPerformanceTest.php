@@ -37,7 +37,8 @@ it('reads home configuration once per section and skips unchanged database write
             $payload['keys'][] = $input->getAttribute('value');
         }
     }
-    expect($payload['keys'])->toHaveCount(count(HomeContent::schema()));
+    // Groups edited on the hero screen are left out of this form.
+    expect($payload['keys'])->toHaveCount(count(HomeContent::schema()) - count(HomeContent::heroFields()) + 1);
     $this->post($url, $payload)->assertSessionHasNoErrors();
 
     $queries = [];

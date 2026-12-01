@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Webkul\Shop\Http\Controllers\AppController;
 use Webkul\Shop\Http\Controllers\BookingProductController;
 use Webkul\Shop\Http\Controllers\CompareController;
 use Webkul\Shop\Http\Controllers\HomeController;
@@ -37,7 +38,7 @@ Route::get('contact-us', [HomeController::class, 'contactUs'])
 
 Route::post('contact-us/send-mail', [HomeController::class, 'sendContactUsMail'])
     ->name('shop.home.contact_us.send_mail')
-    ->middleware('cache.response');
+    ->middleware('throttle:louzir-mail');
 
 /**
  * Store front search.
@@ -49,12 +50,21 @@ Route::get('search', [SearchController::class, 'index'])
 Route::post('search/upload', [SearchController::class, 'upload'])->name('shop.search.upload');
 
 /**
+ * Application on the phone.
+ */
+Route::controller(AppController::class)->group(function () {
+    Route::get('manifest.webmanifest', 'manifest')->name('shop.app.manifest');
+
+    Route::get('push/open/{token}', 'open')->where('token', '[A-Za-z0-9]{40}')->name('shop.push.open');
+});
+
+/**
  * Subscription routes.
  */
 Route::controller(SubscriptionController::class)->group(function () {
     Route::get('subscription/csrf-token', 'csrfToken')->name('shop.subscription.csrf-token');
 
-    Route::post('subscription', 'store')->name('shop.subscription.store');
+    Route::post('subscription', 'store')->middleware('throttle:louzir-mail')->name('shop.subscription.store');
 
     Route::get('subscription/{token}', 'destroy')->name('shop.subscription.destroy');
 });

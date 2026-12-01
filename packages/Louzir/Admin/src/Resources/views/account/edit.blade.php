@@ -317,7 +317,7 @@
                     },
 
                     disableTwoFactor() {
-                        this.$axios.get(`{{ route('admin.two_factor.disable') }}`)
+                        this.$axios.post(`{{ route('admin.two_factor.disable') }}`)
                             .then(response => {
                                 this.originalToggleState = false;
 

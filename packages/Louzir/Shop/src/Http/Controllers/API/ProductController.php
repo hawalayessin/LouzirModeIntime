@@ -26,6 +26,8 @@ class ProductController extends APIController
      */
     public function index(): JsonResource
     {
+        request()->validate(['query' => ['nullable', 'string', 'max:255']]);
+
         $searchEngine = 'database';
 
         if (core()->getConfigData('catalog.products.search.engine') == 'elastic') {

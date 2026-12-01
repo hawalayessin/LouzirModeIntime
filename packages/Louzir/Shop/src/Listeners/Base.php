@@ -35,8 +35,8 @@ class Base
 
         try {
             Mail::queue($notification->locale($customerLocale)->afterCommit());
-        } catch (\Exception $e) {
-            \Log::error('Error in Sending Email'.$e->getMessage());
+        } catch (\Throwable $e) {
+            report($e);
         }
 
     }

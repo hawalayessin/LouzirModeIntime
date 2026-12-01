@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /customer/
+Disallow: /checkout/
+Disallow: /api/
+Disallow: /install
+Disallow: /search
+Disallow: /compare

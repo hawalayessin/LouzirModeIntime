@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+  <defs>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#172b25" flood-opacity="0.06"/></filter>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#79958a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #202d29; text-anchor: middle; }
+      .title { font-size: 43px; font-weight: 700; }
+      .subtitle { font-size: 24px; fill: #63726c; }
+      .heading { font-size: 30px; font-weight: 650; }
+      .tech { font-size: 27px; font-weight: 600; }
+      .small { font-size: 22px; fill: #63726c; }
+      .label { font-size: 20px; fill: #63726c; }
+      .card { fill: white; stroke: #dee6e1; stroke-width: 1.5; filter: url(#shadow); }
+      .line { fill: none; stroke: #79958a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="1120" fill="#f5f8f6"/>
+  <text x="800" y="76" class="title">LouzirModeIntime</text>
+  <text x="800" y="114" class="subtitle">Les technologies du projet, simplement</text>
+
+  <rect x="410" y="151" width="350" height="55" rx="27.5" fill="#e7efea"/>
+  <text x="585" y="187" font-size="24" font-weight="600">Clients · PC et mobile</text>
+  <rect x="790" y="151" width="400" height="55" rx="27.5" fill="#e7efea"/>
+  <text x="990" y="187" font-size="24" font-weight="600">Administrateur · Gestion</text>
+  <path d="M800 218 V247" class="line"/>
+
+  <rect x="340" y="263" width="920" height="137" rx="24" class="card"/>
+  <text x="800" y="307" class="heading">Interface du site et de l’admin</text>
+  <text x="800" y="351" class="tech">Vue.js 3  ·  Blade  ·  Tailwind CSS</text>
+  <text x="800" y="380" class="small">Affichage, formulaires et interactions</text>
+  <path d="M800 411 V468" class="line"/>
+  <rect x="828" y="418" width="268" height="32" rx="16" fill="#f5f8f6"/>
+  <text x="962" y="442" class="label">Requêtes et réponses HTTPS</text>
+
+  <rect x="340" y="485" width="920" height="143" rx="24" fill="#e4f0e9" stroke="#c5dacc" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="800" y="531" class="heading">Application · PHP 8.3+</text>
+  <text x="800" y="575" class="tech">Laravel 12  ·  Moteur e-commerce Bagisto</text>
+  <text x="800" y="607" class="small">Produits, panier, commandes et règles de gestion</text>
+
+  <path d="M800 640 V669 H312 V698" class="line"/>
+  <path d="M800 640 V698" class="line"/>
+  <path d="M800 640 V669 H1288 V698" class="line"/>
+
+  <rect x="90" y="715" width="444" height="153" rx="24" class="card"/>
+  <text x="312" y="757" class="heading">Base de données</text>
+  <text x="312" y="797" class="tech">MySQL</text>
+  <text x="312" y="834" class="small">Catalogue, clients et commandes</text>
+
+  <rect x="578" y="715" width="444" height="153" rx="24" class="card"/>
+  <text x="800" y="757" class="heading">Stockage des fichiers</text>
+  <text x="800" y="797" class="tech">Laravel Storage</text>
+  <text x="800" y="834" class="small">Photos, logos et documents</text>
+
+  <rect x="1066" y="715" width="444" height="153" rx="24" class="card"/>
+  <text x="1288" y="757" class="heading">E-mails</text>
+  <text x="1288" y="797" class="tech">File de tâches + SMTP</text>
+  <text x="1288" y="834" font-size="22" fill="#8b6b36">Envoi en production à finaliser</text>
+
+  <rect x="90" y="909" width="1420" height="72" rx="20" fill="#e7efea"/>
+  <text x="800" y="954" font-size="27" font-weight="600">Code : Git / GitHub   →   Hébergement : Railway</text>
+  <text x="800" y="1029" class="small">Outils de développement : Composer · Node.js · Vite</text>
+  <text x="800" y="1068" class="small">Tests : Pest · PHPUnit · Playwright</text>
+</svg>

@@ -3,6 +3,11 @@
 @php
     $channel = core()->getCurrentChannel();
     $marqueeItems = collect(range(1, 4))->map(fn ($index) => $homeContent->value('marquee-item-'.$index))->filter();
+    $wardrobe = $homeContent->value('hero-enabled') === '1' && $homeContent->value('hero-version') === 'wardrobe'
+        ? app(\Webkul\Shop\Helpers\Wardrobe::class)->storefront()
+        : null;
+    // Without a publishable outfit the usual carousel stays online.
+    $showsWardrobe = $wardrobe && count($wardrobe['outfits']);
 @endphp
 
 @push('meta')
@@ -13,11 +18,12 @@
 
 @push('styles')
     @include('shop::home.styles')
+    @includeWhen($showsWardrobe, 'shop::home.wardrobe-styles')
 @endpush
 
 @push('scripts')
     @include('shop::home.motion')
-    @include('shop::home.hero-carousel-script')
+    @include($showsWardrobe ? 'shop::home.wardrobe-script' : 'shop::home.hero-carousel-script')
 
     @if (! empty($categories))
         <script>
@@ -64,7 +70,7 @@
             </section>
         @endif
 
-        @include('shop::home.hero-carousel')
+        @include($showsWardrobe ? 'shop::home.wardrobe' : 'shop::home.hero-carousel')
 
         @if ($homeContent->value('services-enabled') === '1')
             <section class="louzir-strip" v-pre>

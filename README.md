@@ -6,6 +6,8 @@ Boutique de lingerie, vêtements de nuit, homewear et accessoires, personnalisé
 
 [Guide simple de l’administration, avec diagrammes Mermaid](docs/guide-administrateur.md)
 
+[Audit de production, défauts constatés et priorités](docs/audit-production.md)
+
 ## Fonctionnalités
 
 - Boutique et administration en français par défaut.
@@ -58,6 +60,8 @@ php artisan serve
 ```
 
 Les interfaces des modules possèdent leurs propres fichiers `package.json` et configurations Vite, notamment dans `packages/Louzir/Shop/`, `Admin/` et `Installer/`.
+
+Les fichiers `package-lock.json` sont versionnés. Utiliser `npm ci` à la racine et `npm --prefix packages/Louzir/Shop ci` (idem pour `Admin` et `Installer`) pour reproduire les dépendances. `npm run build` à la racine ne remplace pas la compilation de chaque module.
 
 ## Catalogue de démonstration
 

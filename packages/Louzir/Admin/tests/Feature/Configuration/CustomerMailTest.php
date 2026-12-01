@@ -50,6 +50,21 @@ it('fails before connecting when SMTP credentials are incomplete', function () {
     })->transport())->toThrow(RuntimeException::class, 'SMTP authentication requires a password');
 });
 
+it('normalizes copied Gmail app password groups without changing other SMTP passwords', function ($host, $expected) {
+    foreach (['host' => $host, 'username' => 'sender@example.test', 'password' => 'abcd efgh ijkl mnop'] as $name => $value) {
+        CoreConfig::where('code', 'emails.configure.smtp.'.$name)->delete();
+        CoreConfig::create(['code' => 'emails.configure.smtp.'.$name, 'value' => $value]);
+    }
+    $transport = (new class extends DynamicSmtpTransport
+    {
+        public function transport()
+        {
+            return $this->buildTransport();
+        }
+    })->transport();
+    expect($transport->getPassword())->toBe($expected);
+})->with([['smtp.gmail.com', 'abcdefghijklmnop'], ['smtp.example.test', 'abcd efgh ijkl mnop']]);
+
 it('builds an SMTP transport with the configured security mode and a bounded timeout', function ($mode, $auto, $required) {
     foreach (['host' => 'smtp.example.test', 'port' => '587', 'encryption' => $mode, 'username' => '', 'password' => ''] as $name => $value) {
         CoreConfig::where('code', 'emails.configure.smtp.'.$name)->delete();

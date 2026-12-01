@@ -17,7 +17,10 @@ class CustomerController extends APIController
      */
     public function login(LoginRequest $request)
     {
-        if (! auth()->guard('customer')->attempt($request->only(['email', 'password']))) {
+        $credentials = $request->only(['email', 'password']);
+        $credentials['channel_id'] = core()->getCurrentChannel()->id;
+
+        if (! auth()->guard('customer')->attempt($credentials)) {
             return response()->json([
                 'message' => trans('shop::app.customers.login-form.invalid-credentials'),
             ], Response::HTTP_FORBIDDEN);

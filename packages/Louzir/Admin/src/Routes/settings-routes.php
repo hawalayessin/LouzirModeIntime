@@ -48,7 +48,6 @@ Route::prefix('settings')->group(function () {
 
         Route::delete('edit/{id}', 'destroy')->name('admin.settings.currencies.delete');
 
-        Route::post('mass-delete', 'massDestroy')->name('admin.settings.currencies.mass_delete');
     });
 
     /**

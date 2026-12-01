@@ -36,6 +36,8 @@ return [
     ],
     'hero' => [
         'hero-enabled' => ['type' => 'boolean', 'fallback' => '1'],
+        'hero-version' => ['type' => 'select', 'fallback' => 'carousel', 'options' => ['carousel', 'wardrobe'], 'option_prefix' => 'hero-version'],
+        'hero-order' => ['type' => 'select', 'fallback' => '1,2,3', 'options' => ['1,2,3', '1,3,2', '2,1,3', '2,3,1', '3,1,2', '3,2,1'], 'option_prefix' => 'hero-order'],
         'hero-autoplay' => ['type' => 'boolean', 'fallback' => '1'],
         'hero-interval' => ['type' => 'number', 'fallback' => '5', 'min' => 3, 'max' => 30],
         'hero-slide-1-enabled' => ['type' => 'boolean', 'fallback' => '1'],
@@ -93,6 +95,13 @@ return [
         'hero-3-alt' => ['type' => 'text', 'translation' => 'shop::home.hero-3-alt'],
         'hero-3-button' => ['type' => 'text', 'translation' => 'shop::home.hero-3-button'],
         'hero-3-url' => ['type' => 'link', 'fallback' => '/search'],
+    ],
+    'wardrobe' => [
+        'wardrobe-autorotate' => ['type' => 'boolean', 'fallback' => '1'],
+        'wardrobe-speed' => ['type' => 'number', 'fallback' => '60', 'min' => 30, 'max' => 180],
+        'wardrobe-kicker' => ['type' => 'text', 'translation' => 'shop::home.wardrobe-kicker'],
+        'wardrobe-title' => ['type' => 'text', 'translation' => 'shop::home.wardrobe-title'],
+        'wardrobe-intro' => ['type' => 'text', 'translation' => 'shop::home.wardrobe-intro'],
     ],
     'services' => [
         'services-enabled' => ['type' => 'boolean', 'fallback' => '1'],

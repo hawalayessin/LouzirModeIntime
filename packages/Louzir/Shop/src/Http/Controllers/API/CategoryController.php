@@ -32,6 +32,8 @@ class CategoryController extends APIController
      */
     public function index(): JsonResource
     {
+        request()->validate(['limit' => ['sometimes', 'integer', 'min:1', 'max:100']]);
+
         /**
          * These are the default parameters. By default, only the enabled category
          * will be shown in the current locale.
@@ -41,7 +43,7 @@ class CategoryController extends APIController
             'locale' => app()->getLocale(),
         ];
 
-        $categories = $this->categoryRepository->getAll(array_merge($defaultParams, request()->all()));
+        $categories = $this->categoryRepository->getAll(array_merge(request()->all(), $defaultParams));
 
         return CategoryResource::collection($categories);
     }

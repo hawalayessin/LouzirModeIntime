@@ -67,7 +67,7 @@ Route::controller(TwoFactorController::class)->prefix('two-factor')->group(funct
 
     Route::post('enable', 'enable')->name('admin.two_factor.enable');
 
-    Route::get('disable', 'disable')->name('admin.two_factor.disable');
+    Route::post('disable', 'disable')->name('admin.two_factor.disable');
 });
 
 Route::delete('logout', [SessionController::class, 'destroy'])->name('admin.session.destroy');

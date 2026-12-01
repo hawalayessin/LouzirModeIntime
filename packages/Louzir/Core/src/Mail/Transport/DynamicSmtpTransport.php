@@ -30,6 +30,11 @@ class DynamicSmtpTransport extends AbstractTransport
         $username = core()->getConfigData('emails.configure.smtp.username') ?? config('mail.mailers.smtp.username');
         $password = core()->getConfigData('emails.configure.smtp.password') ?? config('mail.mailers.smtp.password');
 
+        // Google's app password is displayed in groups; copied spaces are not part of the credential.
+        if (strtolower((string) $host) === 'smtp.gmail.com') {
+            $password = preg_replace('/\s+/', '', (string) $password);
+        }
+
         if (! $host) {
             throw new \RuntimeException(
                 'Mail SMTP host is not configured. Please set it in Admin → Configuration → Emails → SMTP.'

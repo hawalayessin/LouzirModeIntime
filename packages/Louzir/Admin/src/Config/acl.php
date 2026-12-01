@@ -561,6 +561,21 @@ return [
         'route' => 'admin.marketing.communications.subscribers.delete',
         'sort' => 2,
     ], [
+        'key' => 'marketing.communications.push',
+        'name' => 'admin::louzir-app.menu',
+        'route' => 'admin.marketing.communications.push.index',
+        'sort' => 4,
+    ], [
+        'key' => 'marketing.communications.push.send',
+        'name' => 'admin::louzir-app.send',
+        'route' => 'admin.marketing.communications.push.send',
+        'sort' => 1,
+    ], [
+        'key' => 'marketing.communications.push.delete',
+        'name' => 'admin::app.acl.delete',
+        'route' => 'admin.marketing.communications.push.delete',
+        'sort' => 2,
+    ], [
         'key' => 'marketing.search_seo',
         'name' => 'admin::app.acl.search-seo',
         'route' => 'admin.marketing.search_seo.url_rewrites.index',

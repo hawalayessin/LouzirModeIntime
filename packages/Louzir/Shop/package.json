@@ -10,20 +10,19 @@
     "@types/node": "^22.7.8",
     "autoprefixer": "^10.4.16",
     "axios": "^1.7.9",
-    "laravel-vite-plugin": "^1.0",
+    "laravel-vite-plugin": "^1.3.0",
     "postcss": "^8.4.23",
     "tailwindcss": "^3.3.2",
-    "vite": "^5.4.12",
-    "vue": "^3.5.13"
+    "vite": "^6.4.4",
+    "vue": "^3.5.13",
+    "playwright": "^1.48.1"
   },
   "dependencies": {
     "@vee-validate/i18n": "^4.9.1",
     "@vee-validate/rules": "^4.9.1",
-    "@vitejs/plugin-vue": "^4.2.3",
+    "@vitejs/plugin-vue": "^5.2.4",
     "dotenv": "^16.4.7",
     "mitt": "^3.0.0",
-    "playwright": "^1.48.1",
-    "readline-sync": "^1.4.10",
     "vee-validate": "^4.9.1",
     "vue-flatpickr": "^2.3.0"
   }

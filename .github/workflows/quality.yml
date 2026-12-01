@@ -10,8 +10,32 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+          extensions: intl, mbstring, pdo_mysql, gd, zip, bcmath, calendar, exif
           tools: composer:v2
-      - run: composer validate --no-check-publish --no-check-lock
+      - run: composer validate --no-check-publish
+      - name: Audit runtime PHP dependencies
+        run: composer audit --locked --no-dev
+      - run: composer install --prefer-dist --no-interaction --no-scripts
+      - name: Verify SVG sanitization
+        run: php vendor/bin/pest tests/Unit/SvgSanitizerTest.php
       - name: Check PHP syntax
         run: git ls-files -z '*.php' | xargs -0 -n 1 php -l > /dev/null
       - run: git diff --check
+  frontend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        directory: ['.', 'packages/Louzir/Shop', 'packages/Louzir/Admin', 'packages/Louzir/Installer']
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm audit
+      - run: npm run build

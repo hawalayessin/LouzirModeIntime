@@ -9,7 +9,9 @@ use Webkul\Shop\Http\Controllers\API\CoreController;
 use Webkul\Shop\Http\Controllers\API\CustomerController;
 use Webkul\Shop\Http\Controllers\API\OnepageController;
 use Webkul\Shop\Http\Controllers\API\ProductController;
+use Webkul\Shop\Http\Controllers\API\PushController;
 use Webkul\Shop\Http\Controllers\API\ReviewController;
+use Webkul\Shop\Http\Controllers\API\WardrobeController;
 use Webkul\Shop\Http\Controllers\API\WishlistController;
 
 Route::group(['prefix' => 'api'], function () {
@@ -17,6 +19,16 @@ Route::group(['prefix' => 'api'], function () {
         Route::get('countries', 'getCountries')->name('shop.api.core.countries');
 
         Route::get('states', 'getStates')->name('shop.api.core.states');
+    });
+
+    Route::get('home/wardrobe', [WardrobeController::class, 'index'])->name('shop.api.home.wardrobe');
+
+    Route::controller(PushController::class)->prefix('push')->group(function () {
+        Route::get('key', 'key')->name('shop.api.push.key');
+
+        Route::post('device', 'store')->middleware('throttle:louzir-push')->name('shop.api.push.store');
+
+        Route::delete('device', 'destroy')->middleware('throttle:louzir-push')->name('shop.api.push.destroy');
     });
 
     Route::controller(CategoryController::class)->prefix('categories')->group(function () {
@@ -95,7 +107,7 @@ Route::group(['prefix' => 'api'], function () {
      * Login routes.
      */
     Route::controller(CustomerController::class)->prefix('customer')->group(function () {
-        Route::post('login', 'login')->name('shop.api.customers.session.create');
+        Route::post('login', 'login')->middleware('throttle:louzir-login')->name('shop.api.customers.session.create');
     });
 
     Route::group(['middleware' => ['customer'], 'prefix' => 'customer'], function () {

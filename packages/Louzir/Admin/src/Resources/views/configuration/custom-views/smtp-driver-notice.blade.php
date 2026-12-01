@@ -15,6 +15,15 @@
         </div>
     </div>
 @endif
+@php
+    $smtpHost = core()->getConfigData('emails.configure.smtp.host') ?? config('mail.mailers.smtp.host');
+    $smtpPassword = core()->getConfigData('emails.configure.smtp.password') ?? config('mail.mailers.smtp.password');
+    $invalidGmailPassword = strtolower((string) $smtpHost) === 'smtp.gmail.com'
+        && filled($smtpPassword) && strlen(preg_replace('/\s+/', '', $smtpPassword)) !== 16;
+@endphp
+@if ($invalidGmailPassword)
+    <p class="mb-4 rounded border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">@lang('admin::mailing.gmail-password-invalid')</p>
+@endif
 @if ((core()->getConfigData('emails.configure.smtp.username') ?? config('mail.mailers.smtp.username')) && ! (core()->getConfigData('emails.configure.smtp.password') ?? config('mail.mailers.smtp.password')))
     <p class="mb-4 rounded border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">@lang('admin::mailing.password-missing')</p>
 @endif

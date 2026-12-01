@@ -3,6 +3,7 @@
 namespace Webkul\Shop\Helpers;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Webkul\Core\Repositories\CoreConfigRepository;
 
 class HomeContent
@@ -85,6 +86,64 @@ class HomeContent
         return '';
     }
 
+    /** Contact links stored in the hero group: they stay in the general home form. */
+    public const CONTACT_FIELDS = ['contact-email', 'tiktok-url', 'instagram-url', 'facebook-url', 'linktree-url'];
+
+    /** Groups and fields edited on the dedicated hero screen. */
+    public static function heroFields(): array
+    {
+        $fields = array_intersect_key(self::schema(), array_flip(['hero', 'hero_slide_2', 'hero_slide_3', 'wardrobe']));
+        $fields['hero'] = array_diff_key($fields['hero'], array_flip(self::CONTACT_FIELDS));
+
+        return $fields;
+    }
+
+    public static function managedByHeroEditor(string $group, string $name): bool
+    {
+        return isset(self::heroFields()[$group][$name]);
+    }
+
+    /** Stored value before fallback, so the editor can tell a custom text from the default one. */
+    public function stored(string $name, string $channel, ?string $locale = null): ?string
+    {
+        $this->value($name, $channel, $locale);
+
+        foreach (self::schema() as $group => $fields) {
+            if (! isset($fields[$name])) {
+                continue;
+            }
+
+            $records = $this->values[$channel]->where('code', 'general.louzir_home.'.$group.'.'.$name);
+            $record = isset($fields[$name]['translation'])
+                ? $records->firstWhere('locale_code', $locale)
+                : ($records->firstWhere('locale_code', null) ?? $records->first());
+
+            return $record?->value;
+        }
+
+        return null;
+    }
+
+    /** Server-side rules of a schema field, shared by the home form and the hero editor. */
+    public static function rules(array $field): array
+    {
+        return match ($field['type']) {
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
+            'email' => ['nullable', 'string', 'email', 'max:254'],
+            'color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'boolean' => ['required', 'boolean'],
+            'number' => ['required', 'integer', 'min:'.$field['min'], 'max:'.$field['max']],
+            // Options may contain commas.
+            'select' => ['required', Rule::in($field['options'])],
+            'link', 'map' => ['nullable', 'string', 'max:2000', function ($attribute, $value, $fail) use ($field) {
+                if (! is_string($value) || ! self::validUrl($value, $field['type'] === 'map')) {
+                    $fail('validation.url')->translate();
+                }
+            }],
+            default => ['nullable', 'string', 'max:2000'],
+        };
+    }
+
     /** Return enabled slides in editorial order, preserving the original hero settings. */
     public function heroSlides(): array
     {
@@ -123,6 +182,9 @@ class HomeContent
             $slide['overlay'] = $this->value('hero-'.$id.'-overlay');
             $slides[] = $slide;
         }
+
+        $order = array_flip(explode(',', $this->value('hero-order')));
+        usort($slides, fn ($first, $second) => $order[$first['id']] <=> $order[$second['id']]);
 
         return $slides;
     }

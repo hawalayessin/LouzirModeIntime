@@ -130,6 +130,12 @@
                 @lang('shop::meta-pixel.preferences')
             </button>
         @endif
+        @if (\Webkul\Shop\Helpers\LouzirApp::installable())
+            <button type="button" class="louzir-app-link underline" data-app-install>@lang('shop::louzir-app.install')</button>
+        @endif
+        @if (\Webkul\Shop\Helpers\LouzirApp::pushable())
+            <button type="button" class="louzir-app-link underline" data-app-push>@lang('shop::louzir-app.push-on')</button>
+        @endif
         {!! view_render_event('bagisto.shop.layout.footer.footer_text.after') !!}
     </div>
 </footer>

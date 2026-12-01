@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'gmail-password-invalid' => 'The saved password does not match the Google app password format (16 characters excluding spaces). Generate it for the Gmail account used as the SMTP username.',
     'messages' => 'Personalized customer messages',
     'messages-info' => 'Text per language. Variables: :customer, :order, :store. Leave blank to use the default translated message.',
     'order_received_message' => 'Order received message', 'order_confirmed_message' => 'Message after admin confirmation',

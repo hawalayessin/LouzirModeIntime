@@ -27,13 +27,13 @@ Homestead.yaml
 /node_modules
 npm-debug.log
 opencode.json
-package-lock.json
 /playwright-report
 /public/css
 /public/js
 /public/hot
 /public/storage
 /public/vendor
+/public/build
 /lang/vendor
 skills-lock.json
 /storage/*.key

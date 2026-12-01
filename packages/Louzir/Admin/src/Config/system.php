@@ -6,6 +6,7 @@ use Webkul\Sales\Models\Order;
 return [
     ...require __DIR__.'/louzir-home.php',
     ...require __DIR__.'/meta-pixel.php',
+    ...require __DIR__.'/louzir-app.php',
     ...require __DIR__.'/shipping.php',
 
     /**

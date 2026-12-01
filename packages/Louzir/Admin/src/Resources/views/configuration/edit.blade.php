@@ -124,8 +124,22 @@
             </div>
         </div>
 
+        @if ($activeConfiguration->getKey() === 'general.louzir_home')
+            @include('admin::configuration.home-hero.entry')
+        @endif
+
         <div class="mt-6 grid grid-cols-[1fr_2fr] gap-10 max-xl:flex-wrap">
             @foreach ($activeConfiguration->getChildren() as $child)
+                @php
+                    // The hero and its images are edited on their own screen.
+                    $group = \Illuminate\Support\Str::after($child->getKey(), 'general.louzir_home.');
+                    $fields = $group === $child->getKey() ? $child->getFields() : $child->getFields()->reject(
+                        fn ($field) => \Webkul\Shop\Helpers\HomeContent::managedByHeroEditor($group, $field->getName())
+                    );
+                @endphp
+
+                @continue($child->getFields()->isNotEmpty() && $fields->isEmpty())
+
                 <div class="grid content-start gap-2.5">
                     <p class="text-base font-semibold text-gray-600 dark:text-gray-300">
                         {{ $child->getName() }}
@@ -139,7 +153,7 @@
                 <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
                     <input type="hidden" name="keys[]" value="{{ json_encode($child) }}">
 
-                    @foreach ($child->getFields() as $field)
+                    @foreach ($fields as $field)
                         @if (
                             $field->getType() == 'blade'
                             && view()->exists($path = $field->getPath())

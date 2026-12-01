@@ -546,6 +546,16 @@ class Core
             ? $this->getAllCurrencies()->where('code', $currencyCode)->first()
             : $this->getCurrentCurrency();
 
+        // Historical orders retain their currency even when it is no longer offered by the store.
+        if (! $currency && $currencyCode && preg_match('/^[A-Z]{3}$/', $currencyCode)) {
+            $formatted = (new \NumberFormatter(app()->getLocale(), \NumberFormatter::CURRENCY))
+                ->formatCurrency($price, $currencyCode);
+
+            if ($formatted !== false) {
+                return $formatted;
+            }
+        }
+
         return $this->formatCurrency($price, $currency);
     }
 

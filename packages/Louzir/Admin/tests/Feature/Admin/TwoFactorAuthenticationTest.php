@@ -159,7 +159,8 @@ describe('two factor authentication disable', function () {
 
     it('admin can disable 2FA', function () {
         // Act
-        $response = $this->get(route('admin.two_factor.disable'));
+        $response = $this->withSession(['two_factor_passed' => true])
+            ->post(route('admin.two_factor.disable'));
 
         // Assert
         $response->assertStatus(200)
@@ -181,10 +182,19 @@ describe('two factor authentication disable', function () {
         auth('admin')->logout();
 
         // Act
-        $response = $this->get(route('admin.two_factor.disable'));
+        $response = $this->post(route('admin.two_factor.disable'));
 
         // Assert
         $response->assertStatus(401);
+    });
+
+    it('cannot disable or reveal an existing secret before passing 2FA', function () {
+        $this->withSession(['two_factor_passed' => false]);
+
+        $this->postJson(route('admin.two_factor.disable'))->assertForbidden();
+        $this->getJson(route('admin.two_factor.setup'))->assertForbidden();
+        $this->admin->refresh();
+        expect($this->admin->two_factor_enabled)->toBeTrue();
     });
 });
 
@@ -367,7 +377,7 @@ describe('two factor authentication integration flow', function () {
         expect(session('two_factor_passed'))->toBeTrue();
 
         // Act: Step 5 - Disable 2FA
-        $disableResponse = $this->get(route('admin.two_factor.disable'));
+        $disableResponse = $this->post(route('admin.two_factor.disable'));
 
         $this->admin->refresh();
 

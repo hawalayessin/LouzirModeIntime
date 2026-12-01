@@ -26,7 +26,8 @@ foreach (HomeContent::schema() as $group => $definitions) {
                 'color' => 'max:7',
                 'boolean' => 'boolean',
                 'number' => 'integer|min:'.$definition['min'].'|max:'.$definition['max'],
-                'select' => 'in:'.implode(',', $definition['options']),
+                // Quoted: an option such as a slide order may itself contain commas.
+                'select' => 'in:'.implode(',', array_map(fn ($option) => str_contains($option, ',') ? '"'.$option.'"' : $option, $definition['options'])),
                 default => 'max:2000',
             },
             'channel_based' => true,

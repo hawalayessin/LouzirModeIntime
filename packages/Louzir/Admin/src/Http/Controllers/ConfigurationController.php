@@ -37,9 +37,16 @@ class ConfigurationController extends Controller
      */
     public function search(): JsonResponse
     {
+        $data = request()->validate(['query' => ['nullable', 'string', 'max:255']]);
+        $query = trim($data['query'] ?? '');
+
+        if ($query === '') {
+            return new JsonResponse(['data' => []]);
+        }
+
         $results = $this->coreConfigRepository->search(
             system_config()->getItems(),
-            request()->query('query')
+            $query
         );
 
         return new JsonResponse([
