@@ -93,6 +93,10 @@
             </script>
         @endif
 
+        @include('shop::components.layouts.cookie.consent-script')
+
+        @include('shop::components.layouts.meta-pixel')
+
         {!! view_render_event('bagisto.shop.layout.head.after') !!}
 
     </head>
@@ -123,8 +127,11 @@
             @endif
 
             @if(
-                core()->getConfigData('general.gdpr.settings.enabled')
-                && core()->getConfigData('general.gdpr.cookie.enabled')
+                (
+                    core()->getConfigData('general.gdpr.settings.enabled')
+                    && core()->getConfigData('general.gdpr.cookie.enabled')
+                )
+                || \Webkul\Shop\Helpers\MetaPixel::needsBanner()
             )
                 <x-shop::layouts.cookie />
             @endif

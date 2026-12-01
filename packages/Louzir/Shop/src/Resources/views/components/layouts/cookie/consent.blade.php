@@ -108,8 +108,6 @@
         </script>
 
         <script type="module">
-            const COOKIE_DOMAIN = '{{ config('session.domain') ?? request()->getHost() }}';
-
             app.component('v-cookie-consent', {
                 template: '#v-cookie-consent-template',
 
@@ -119,7 +117,7 @@
                             'strictly_necessary',
                             'basic_interaction',
                             'experience_enhancement',
-                            'measurement',
+                            'measurements',
                             'targeting_advertising'
                         ],
                     };
@@ -131,47 +129,20 @@
 
                 methods: {
                     loadSavedCookies() {
-                        const cookies = document.cookie.split(';').reduce((acc, cookie) => {
-                            const [name, value] = cookie.trim().split('=');
-
-                            acc[name] = value;
-
-                            return acc;
-                        }, {});
-
                         this.cookieKeys.forEach(id => {
                             const element = document.getElementById(id);
 
-                            if (element) element.checked = cookies[id] === "true";
+                            if (element) element.checked = window.louzirConsent.allows(id);
                         });
                     },
 
                     saveCookiePreferences() {
-                        this.cookieKeys.forEach(id => {
-                            const isChecked = document.getElementById(id)?.checked || false;
-
-                            this.setCookie(id, isChecked, 365 * 20);
-                        });
+                        window.louzirConsent.save(Object.fromEntries(this.cookieKeys.map(
+                            id => [id, document.getElementById(id)?.checked || false]
+                        )));
 
                         window.location.href = '{{ route('shop.home.index') }}';
                     },
-
-                    setCookie(name, value, expirationInDays) {
-                        const date = new Date();
-                        date.setTime(date.getTime() + expirationInDays * 24 * 60 * 60 * 1000);
-
-                        let cookieString = `${name}=${value};expires=${date.toUTCString()};domain=${COOKIE_DOMAIN};path=/`;
-
-                        if ({{ config('session.secure') ? 'true' : 'false' }}) {
-                            cookieString += ';secure';
-                        }
-
-                        if ('{{ config('session.same_site') }}') {
-                            cookieString += `;samesite={{ config('session.same_site') }}`;
-                        }
-
-                        document.cookie = cookieString;
-                    }
                 }
             });
         </script>

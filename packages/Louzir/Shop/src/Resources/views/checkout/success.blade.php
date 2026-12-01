@@ -1,3 +1,11 @@
+@push('meta-pixel')
+    <script>
+        louzirPixel.once(@json('louzir-purchase-'.$order->increment_id), () => {
+            louzirPixel.track('Purchase', @json(\Webkul\Shop\Helpers\MetaPixel::order($order)), { eventID: @json('order-'.$order->increment_id) });
+        });
+    </script>
+@endPush
+
 <x-shop::layouts
 	:has-header="true"
 	:has-feature="false"

@@ -5,6 +5,12 @@
     <meta name="keywords" content="@lang('shop::app.checkout.onepage.index.checkout')"/>
 @endPush
 
+@push('meta-pixel')
+    <script>
+        louzirPixel.track('InitiateCheckout', @json(\Webkul\Shop\Helpers\MetaPixel::cart($cart)));
+    </script>
+@endPush
+
 <x-shop::layouts
     :has-header="false"
     :has-feature="false"

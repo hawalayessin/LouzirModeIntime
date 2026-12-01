@@ -12,7 +12,7 @@
     >
         {!! view_render_event('bagisto.shop.settings.gdpr.modal.cookie.before') !!}
 
-            @if (core()->getConfigData('general.gdpr.cookie.enabled'))
+            @if (core()->getConfigData('general.gdpr.cookie.enabled') || \Webkul\Shop\Helpers\MetaPixel::needsBanner())
                 <div
                     class="js-cookie-consent louzir-cookie-consent fixed z-[999] mx-4 box-border hidden min-h-5 overflow-hidden"
                     :class="getPositionClasses(position)"
@@ -22,7 +22,7 @@
                             class="cookie-title mb-1.5 block"
                             v-pre
                         >
-                            {{ \Webkul\Shop\Helpers\StorefrontText::legacyDefault(core()->getConfigData('general.gdpr.cookie.static_block_identifier')) }}
+                            {{ \Webkul\Shop\Helpers\StorefrontText::legacyDefault(core()->getConfigData('general.gdpr.cookie.static_block_identifier') ?: 'Cookie Block') }}
                         </span>
                     </div>
 
@@ -31,7 +31,11 @@
                             class="cookie-description mt-2.5 block"
                             v-pre
                         >
-                            {{ \Webkul\Shop\Helpers\StorefrontText::legacyDefault(core()->getConfigData('general.gdpr.cookie.description')) }}
+                            {{ \Webkul\Shop\Helpers\StorefrontText::legacyDefault(core()->getConfigData('general.gdpr.cookie.description') ?: 'This website uses cookies to ensure you get the best experience on our website.') }}
+
+                            @if (\Webkul\Shop\Helpers\MetaPixel::id())
+                                @lang('shop::meta-pixel.notice')
+                            @endif
 
                             <a
                                 href="{{ url('page/privacy-policy') }}"
@@ -72,24 +76,21 @@
     </script>
 
     <script type="module">
-        const secureFlag = {!! json_encode(config('session.secure') ? ';secure' : '') !!};
-        const sameSiteFlag = {!! json_encode(config('session.same_site') ? ';samesite=' . config('session.same_site') : '') !!};
-
         app.component('v-cookie', {
             template: '#v-cookie-template',
 
             data() {
                 return {
-                    cookieDomain: '{{ config('session.domain') ?? request()->getHost() }}',
-                    cookieIp: "{{ request()->ip() }}",
                     position: "{{ core()->getConfigData('general.gdpr.cookie.position') ?? 'center' }}"
                 };
             },
 
             mounted() {
-                if (! this.cookieExists()) {
+                if (! window.louzirConsent.decided()) {
                     this.showCookieDialog();
                 }
+
+                window.addEventListener('louzir:cookie-preferences', this.showCookieDialog);
             },
 
             methods: {
@@ -108,35 +109,15 @@
                 },
 
                 createCookie() {
-                    this.consentWithCookies();
-
-                    this.acceptAllConsentWithCookies();
+                    window.louzirConsent.saveAll(true);
 
                     this.hideCookieDialog();
                 },
 
                 rejectCookie() {
+                    window.louzirConsent.saveAll(false);
+
                     this.hideCookieDialog();
-                },
-
-                setCookie(name, value, expirationInDays) {
-                    const date = new Date();
-
-                    date.setTime(date.getTime() + (expirationInDays * 24 * 60 * 60 * 1000));
-
-                    document.cookie = `${name}=${value};expires=${date.toUTCString()};path=/${secureFlag}${sameSiteFlag}`;
-                },
-
-                consentWithCookies() {
-                    this.setCookie('cookie-consent', 1, 365 * 20);
-                },
-
-                acceptAllConsentWithCookies() {
-                    this.setCookie('ip_address', this.cookieIp, 365 * 20);
-                },
-
-                cookieExists() {
-                    return document.cookie.includes(`cookie-consent=${1}`);
                 },
 
                 hideCookieDialog() {

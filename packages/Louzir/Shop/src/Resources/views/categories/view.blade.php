@@ -17,6 +17,12 @@
     @endif
 @endPush
 
+@push('meta-pixel')
+    <script>
+        louzirPixel.trackCustom('ViewCategory', {{ Js::from(['content_name' => $category->name, 'content_category' => $category->slug]) }});
+    </script>
+@endPush
+
 <x-shop::layouts>
     <!-- Page Title -->
     <x-slot:title>

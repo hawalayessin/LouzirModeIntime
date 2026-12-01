@@ -47,6 +47,12 @@
     <meta property="og:url" content="{{ route('shop.product_or_category.index', $product->url_key) }}" />
 @endPush
 
+@push('meta-pixel')
+    <script>
+        louzirPixel.track('ViewContent', @json(\Webkul\Shop\Helpers\MetaPixel::product($product)));
+    </script>
+@endPush
+
 <!-- Page Layout -->
 <x-shop::layouts>
     <!-- Page Title -->

@@ -7,6 +7,7 @@ use Webkul\Core\Rules\Decimal;
 use Webkul\Core\Rules\PhoneNumber;
 use Webkul\Core\Rules\PostCode;
 use Webkul\Shop\Helpers\HomeContent;
+use Webkul\Shop\Helpers\MetaPixel;
 use Webkul\Shop\Services\RecommendationSettings;
 
 class ConfigurationForm extends FormRequest
@@ -103,6 +104,12 @@ class ConfigurationForm extends FormRequest
             $key = RecommendationSettings::PREFIX.$field;
             if ($this->has($key)) {
                 $rules[$key] = $validation;
+            }
+        }
+
+        foreach (MetaPixel::rules() as $field => $validation) {
+            if ($this->has(MetaPixel::PREFIX.$field)) {
+                $rules[MetaPixel::PREFIX.$field] = $validation;
             }
         }
 

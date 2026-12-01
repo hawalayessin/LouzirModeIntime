@@ -16,6 +16,12 @@
     />
 @endPush
 
+@push('meta-pixel')
+    <script>
+        louzirPixel.track('Search', @json(['search_string' => (string) $query]));
+    </script>
+@endPush
+
 <x-shop::layouts :has-feature="false">
     <!-- Page Title -->
     <x-slot:title>

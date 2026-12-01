@@ -121,6 +121,15 @@
                 @lang('shop::app.components.layouts.footer.footer-text', ['current_year' => date('Y')])
             @endif
         </p>
+        @if (\Webkul\Shop\Helpers\MetaPixel::needsBanner())
+            <button
+                type="button"
+                class="underline"
+                onclick="window.dispatchEvent(new CustomEvent('louzir:cookie-preferences'))"
+            >
+                @lang('shop::meta-pixel.preferences')
+            </button>
+        @endif
         {!! view_render_event('bagisto.shop.layout.footer.footer_text.after') !!}
     </div>
 </footer>

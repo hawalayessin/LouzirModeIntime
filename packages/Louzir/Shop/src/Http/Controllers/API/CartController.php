@@ -10,6 +10,7 @@ use Webkul\Checkout\Models\CartAddress;
 use Webkul\Product\Exceptions\InsufficientProductInventoryException;
 use Webkul\Product\Repositories\ProductRepository;
 use Webkul\Shipping\Facades\Shipping;
+use Webkul\Shop\Helpers\MetaPixel;
 use Webkul\Shop\Http\Resources\CartResource;
 use Webkul\Shop\Http\Resources\ProductResource;
 
@@ -70,6 +71,10 @@ class CartController extends APIController
             }
 
             $cart = Cart::addProduct($product, request()->all());
+
+            if (MetaPixel::id()) {
+                $response['meta_pixel'] = MetaPixel::addedToCart($product, $cart, request()->all());
+            }
 
             return new JsonResource(array_merge([
                 'data' => new CartResource($cart),
