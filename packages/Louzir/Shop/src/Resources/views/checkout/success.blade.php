@@ -55,7 +55,7 @@
 			</p>
 
 			@if (\Webkul\Shop\Helpers\LouzirApp::pushable() && \Webkul\Shop\Helpers\LouzirApp::followsOrders())
-				<button type="button" class="louzir-app-order min-h-[44px] rounded-2xl border border-navyBlue px-8 py-3 text-base font-medium max-md:rounded-lg max-md:px-6 max-md:py-1.5" data-app-order>
+				<button type="button" style="min-height: 44px" class="louzir-app-order rounded-2xl border border-navyBlue px-8 py-3 text-base font-medium max-md:rounded-lg max-md:px-6 max-md:py-1.5" data-app-order>
 					@lang('shop::louzir-app.order-follow')
 				</button>
 			@endif
