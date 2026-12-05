@@ -38,4 +38,7 @@ return [
     'order-canceled-body' => 'تم إلغاء طلبك رقم :number.',
     'order-refunded-title' => 'تم تسجيل الاسترداد',
     'order-refunded-body' => 'تم تسجيل استرداد لطلبك رقم :number.',
+    'error-browser' => 'هذا المتصفح يرفض الإشعارات. جرّبي Chrome أو Edge أو Firefox أو Safari خارج التصفح الخاص.',
+    'error-brave' => 'في Brave، فعّلي «استخدام خدمات Google للرسائل الفورية» في إعدادات الخصوصية ثم أعيدي المحاولة.',
+    'error-server' => 'تعذّر على المتجر تسجيل هذا الجهاز. أعيدي المحاولة بعد لحظة.',
 ];

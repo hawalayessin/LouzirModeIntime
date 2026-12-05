@@ -38,4 +38,7 @@ return [
     'order-canceled-body' => 'Votre commande n° :number a été annulée.',
     'order-refunded-title' => 'Remboursement enregistré',
     'order-refunded-body' => 'Un remboursement a été enregistré pour votre commande n° :number.',
+    'error-browser' => 'Ce navigateur refuse les notifications. Essayez avec Chrome, Edge, Firefox ou Safari, en dehors de la navigation privée.',
+    'error-brave' => 'Dans Brave, activez « Utiliser les services Google pour la messagerie push » dans les réglages de confidentialité, puis réessayez.',
+    'error-server' => 'Le site n’a pas pu enregistrer cet appareil. Réessayez dans un instant.',
 ];

@@ -38,4 +38,7 @@ return [
     'order-canceled-body' => 'Your order no. :number was cancelled.',
     'order-refunded-title' => 'Refund recorded',
     'order-refunded-body' => 'A refund was recorded for your order no. :number.',
+    'error-browser' => 'This browser refuses notifications. Try Chrome, Edge, Firefox or Safari, outside private browsing.',
+    'error-brave' => 'In Brave, turn on “Use Google services for push messaging” in the privacy settings, then try again.',
+    'error-server' => 'The store could not register this device. Please try again in a moment.',
 ];

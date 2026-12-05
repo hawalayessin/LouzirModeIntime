@@ -97,11 +97,16 @@
             };
 
             /* ------------------------------------------------ server */
+            /* Each failure says where it happened, so the visitor gets the right advice. */
+            const fail = (kind, detail) => Object.assign(new Error(kind), { kind, detail });
+            const wait = delay => new Promise(resolve => setTimeout(resolve, delay));
+            const request = (url, options) => fetch(url, { credentials: 'same-origin', cache: 'no-store', ...options })
+                .catch(error => { throw fail('network', error.message); })
+                .then(response => { if (!response.ok) throw fail('server', response.status); return response; });
             const call = async (method, body) => {
-                const { key, token } = await fetch(urls.key, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } }).then(response => { if (!response.ok) throw new Error('key'); return response.json(); });
+                const { key, token } = await (await request(urls.key, { headers: { Accept: 'application/json' } })).json();
                 if (!method) return key;
-                const response = await fetch(urls.device, { method, credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify(body) });
-                if (!response.ok) throw new Error('device');
+                await request(urls.device, { method, headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify(body) });
                 return key;
             };
             const register = async (device, previous = null, offers = null) => {
@@ -116,11 +121,22 @@
             const subscribe = async offers => {
                 const permission = await Notification.requestPermission();
                 if (permission !== 'granted') return permission;
-                const registration = await navigator.serviceWorker.ready;
+                /* Registered here too: the one made at page load may have failed or still be installing. */
+                const registration = await navigator.serviceWorker.register('/sw.js')
+                    .then(() => Promise.race([navigator.serviceWorker.ready, wait(15000).then(() => { throw fail('browser', 'service worker'); })]))
+                    .catch(error => { throw error.kind ? error : fail('browser', error.message); });
                 const key = await call();
                 let device = await registration.pushManager.getSubscription(), previous = null;
                 if (device && !same(device, key)) { previous = device.endpoint; await device.unsubscribe(); device = null; }
-                device ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+                /* The push service of the browser sometimes refuses a first attempt. */
+                for (let attempt = 0; !device; attempt++) {
+                    try {
+                        device = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+                    } catch (error) {
+                        if (attempt > 0 || error.name === 'NotAllowedError') throw fail('browser', error.name + ': ' + error.message);
+                        await wait(1500);
+                    }
+                }
                 await register(device, previous, offers);
                 subscription = device;
                 refresh();
@@ -157,8 +173,9 @@
                         await unsubscribe();
                         close(false);
                     }
-                } catch {
-                    $('status').textContent = t.error;
+                } catch (error) {
+                    console.warn('Louzir notifications:', error.kind ?? 'error', error.detail ?? error.message);
+                    $('status').textContent = error.kind === 'browser' ? (navigator.brave ? t['error-brave'] : t['error-browser']) : error.kind === 'server' ? t['error-server'] : t.error;
                 } finally {
                     button.disabled = false;
                 }
